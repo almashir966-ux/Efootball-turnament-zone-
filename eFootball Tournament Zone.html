@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>eFootball Tournament Zone</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06120a;--cd:#10241a;--bd:#1f4a30;--li:#a6ff2e;--tx:#e8f5ea;--mu:#7fa08a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px 'Hind Siliguri',system-ui,sans-serif;padding-bottom:90px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#08180f;display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--bd)}
+header h1{margin:0;font-size:21px;letter-spacing:-.5px}header h1 em{color:var(--li);font-size:30px}header h1 small{color:var(--li);font-size:11px;letter-spacing:3px;margin-left:6px}
+.mb{background:none;border:0;color:var(--tx);font-size:28px}
+#dr{position:fixed;inset:0 auto 0 0;width:250px;background:#0a1c11;border-right:1px solid var(--bd);z-index:9;transform:translateX(-100%);transition:.2s;padding:70px 14px}#dr.o{transform:none}
+#dr a{display:block;padding:12px;border-radius:10px;color:var(--tx);cursor:pointer}#dr a:active{background:var(--cd)}
+main{padding:14px;max-width:720px;margin:auto}h2,h3{color:var(--li);margin:14px 0 8px}
+.c{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:10px 0}
+.tl{cursor:pointer;display:flex;flex-direction:column;gap:2px}small,.mu{color:var(--mu)}
+.b{width:100%;background:var(--li);color:#06120a;border:0;border-radius:14px;padding:14px;font:700 17px inherit;margin:8px 0;cursor:pointer}.b.o{background:none;color:var(--li);border:1px solid var(--li)}.b.s{width:auto;padding:6px 12px;font-size:14px;margin:0;border-radius:10px}
+input,select{width:100%;background:#0a1c11;color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:12px;font:inherit;margin:5px 0}
+.pl{display:flex;gap:8px;overflow-x:auto;padding:4px 0}.pl button{flex:none;width:46px;height:46px;border-radius:50%;background:none;border:2px solid var(--bd);color:var(--tx);font:700 17px inherit}.pl button.a{background:var(--li);color:#06120a;border-color:var(--li)}
+.tabs{display:flex;gap:6px;margin:10px 0}.tabs button{flex:1;padding:10px;border-radius:12px;background:var(--cd);border:1px solid var(--bd);color:var(--tx);font:600 15px inherit}.tabs button.a{background:var(--li);color:#06120a}
+table{width:100%;border-collapse:collapse;text-align:center}th{color:var(--mu);font-weight:400;font-size:14px}td,th{padding:9px 2px}td:nth-child(2),th:nth-child(2){text-align:left}tr.q td:first-child{border-left:3px solid var(--li)}
+.av{display:inline-flex;width:32px;height:32px;border-radius:50%;background:#1b3a28;color:var(--li);align-items:center;justify-content:center;font-size:14px;margin-right:8px;flex:none}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:420px){.g2{grid-template-columns:1fr}}
+.m{background:var(--cd);border:1px solid var(--bd);border-radius:22px;overflow:hidden}.r{display:flex;align-items:center;padding:8px 10px;border-bottom:1px solid var(--bd)}.r:last-of-type{border:0}.r i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#1b3a28;color:var(--li);display:flex;align-items:center;justify-content:center;margin-right:10px;flex:none}.r span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.r b{color:var(--li)}
+.ed{display:flex;gap:4px;align-items:center;padding:8px;background:#0a1c11;flex-wrap:wrap;font-size:13px}.ed input{width:48px;padding:6px;margin:0;text-align:center}
+.rt{text-align:center;color:var(--li);font-weight:700;margin:18px 0 8px}.champ{background:linear-gradient(135deg,#a6ff2e,#4fd36b);color:#06120a;text-align:center;font:700 20px inherit;padding:16px;border-radius:16px;margin:10px 0}
+.pr{display:flex;align-items:center;gap:12px}.pr .av{width:48px;height:48px;font-size:20px}.pr label{display:flex;align-items:center;gap:12px;width:100%}.pr input[type=checkbox]{width:22px;height:22px;margin:0}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:#06120aee}
+</style></head><body>
+<header><button class="mb" onclick="document.getElementById('dr').classList.toggle('o')">☰</button><h1><em>E</em> TOURNAMENT<small>ZONE</small></h1></header>
+<nav id="dr"></nav><main id="app"></main>
+<script>
+const PIN='1234'; // অ্যাডমিন পিন — এখানে বদলান
+const $=s=>document.querySelector(s),L='ABCDEFGH';
+let S={players:[],tours:[]},A=false,V={p:'home',tab:null,g:0,sel:new Set(),tt:'group',ts:'8',tn:''};
+try{const x=localStorage.getItem('etz');if(x)S=Object.assign(S,JSON.parse(x))}catch(e){}
+const save=()=>{try{localStorage.setItem('etz',JSON.stringify(S))}catch(e){}};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T=()=>S.tours.find(t=>t.id===V.id),nm=(t,id)=>t.nm[id]||'?';
+
+function mk(name,type,size,ids){
+  const t={id:uid(),name,type,size,nm:{},groups:[],gm:[],ko:[]};
+  ids.forEach(i=>t.nm[i]=S.players.find(p=>p.id===i).name);
+  let q=[];const s=shuf(ids);
+  if(type==='group'){
+    const g=size/4;
+    for(let i=0;i<g;i++)t.groups.push(s.slice(i*4,i*4+4));
+    t.groups.forEach((gr,gi)=>{for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)t.gm.push({g:gi,a:gr[i],b:gr[j]})});
+    for(let i=0;i<g;i+=2){q.push([L[i]+1,L[i+1]+2]);q.push([L[i+1]+1,L[i]+2])}
+  }else for(let i=0;i<size;i+=2)q.push(['T:'+s[i],'T:'+s[i+1]]);
+  t.ko.push(q.map(([a,b])=>({a,b})));
+  let n=q.length,r=0;
+  while(n>1){n/=2;t.ko.push(Array.from({length:n},(_,i)=>({a:`W:${r}:${i*2}`,b:`W:${r}:${i*2+1}`})));r++}
+  return t;
+}
+function stand(t,g){
+  const r={};t.groups[g].forEach(id=>r[id]={id,p:0,w:0,d:0,l:0,gf:0,ga:0,pt:0});
+  t.gm.filter(m=>m.g===g&&m.done).forEach(m=>{const a=r[m.a],b=r[m.b];a.p++;b.p++;a.gf+=m.sa;a.ga+=m.sb;b.gf+=m.sb;b.ga+=m.sa;
+    if(m.sa>m.sb){a.w++;b.l++;a.pt+=3}else if(m.sa<m.sb){b.w++;a.l++;b.pt+=3}else{a.d++;b.d++;a.pt++;b.pt++}});
+  return Object.values(r).sort((x,y)=>y.pt-x.pt||(y.gf-y.ga)-(x.gf-x.ga)||y.gf-x.gf);
+}
+const gdone=(t,g)=>t.gm.filter(m=>m.g===g).every(m=>m.done);
+function rs(t,s){
+  if(s[0]==='T')return s.slice(2);
+  if(s[0]==='W'){const[,r,i]=s.split(':');return win(t,t.ko[r][i])}
+  const g=L.indexOf(s[0]);return gdone(t,g)?stand(t,g)[+s[1]-1].id:null;
+}
+function win(t,m){
+  if(!m.done)return null;const a=rs(t,m.a),b=rs(t,m.b);
+  return m.sa>m.sb?a:m.sa<m.sb?b:(m.pa>m.pb?a:b);
+}
+const champ=t=>win(t,t.ko[t.ko.length-1][0]);
+const rname=n=>({1:'ফাইনাল',2:'সেমি-ফাইনাল',4:'কোয়ার্টার-ফাইনাল',8:'রাউন্ড ১৬',16:'রাউন্ড ৩২'}[n]);
+function clr(t,r,i){if(r+1>=t.ko.length)return;const n=t.ko[r+1][i>>1];n.done=0;n.sa=n.sb=n.pa=n.pb=null;clr(t,r+1,i>>1)}
+
+function card(t,k,m,a,b,ko){
+  const ra=rs(t,a),rb=rs(t,b),ok=ra&&rb;
+  const row=(s,id,sc,pe)=>{const n=id?nm(t,id):(s[0]==='W'?'বিজয়ী':s);
+    return `<div class="r"><i>${id?esc(n[0]):'?'}</i><span>${esc(n)}</span>${m.done?`<b>${sc}${ko&&m.sa===m.sb?` (${pe})`:''}</b>`:''}</div>`};
+  const v=x=>m[x]??'';
+  const ed=A&&ok?`<div class="ed"><input type="number" min="0" id="a_${k}" value="${v('sa')}">-<input type="number" min="0" id="b_${k}" value="${v('sb')}">${ko?` পেন <input type="number" min="0" id="pa_${k}" value="${v('pa')}">-<input type="number" min="0" id="pb_${k}" value="${v('pb')}">`:''}<button class="b s" onclick="sv('${k}')">সেভ</button></div>`:'';
+  return `<div class="m">${row(a,ra,m.sa,m.pa)}${row(b,rb,m.sb,m.pb)}${ed}</div>`;
+}
+function sv(k){
+  const t=T(),q=x=>{const e=$('#'+x+'_'+k);return e&&e.value!==''?+e.value:null};
+  const sa=q('a'),sb=q('b');if(sa==null||sb==null)return alert('দুই দলের স্কোর দিন');
+  const p=k.split('_');
+  if(p[0]==='g')Object.assign(t.gm[p[1]],{sa,sb,done:1});
+  else{const m=t.ko[p[1]][p[2]],pa=q('pa'),pb=q('pb');
+    if(sa===sb&&(pa==null||pb==null||pa===pb))return alert('ড্র হলে পেনাল্টি স্কোর দিন (সমান হবে না)');
+    Object.assign(m,{sa,sb,pa,pb,done:1});clr(t,+p[1],+p[2])}
+  save();R();
+}
+
+const home=()=>`<h2>⚽ চলমান টুর্নামেন্ট</h2>`+(S.tours.length?S.tours.map(t=>{const c=champ(t);
+  return `<div class="c tl" onclick="open_('${t.id}')"><b>${esc(t.name)}</b><small>${t.type==='group'?'গ্রুপ + নকআউট':'নকআউট'} · ${t.size} জন${c?' · 🏆 '+esc(nm(t,c)):''}</small></div>`}).join(''):'<p class="mu">এখনো কোনো টুর্নামেন্ট নেই।</p>')
+  +(A?`<button class="b" onclick="go('new')">+ নতুন টুর্নামেন্ট</button>`:`<button class="b o" onclick="go('login')">🔐 অ্যাডমিন লগইন</button>`);
+
+function tour(){
+  const t=T();if(!t)return home();const c=champ(t);
+  const tabs=t.type==='group'?[['g','গ্রুপ'],['f','ফিক্সচার'],['b','ব্র্যাকেট']]:[['b','ব্র্যাকেট']];
+  if(!tabs.some(x=>x[0]===V.tab))V.tab=tabs[0][0];
+  let h=`<h2>${esc(t.name)}</h2>${c?`<div class="champ">🏆 চ্যাম্পিয়ন: ${esc(nm(t,c))}</div>`:''}<div class="tabs">${tabs.map(x=>`<button class="${V.tab===x[0]?'a':''}" onclick="V.tab='${x[0]}';R()">${x[1]}</button>`).join('')}</div>`;
+  if(V.tab==='g'){
+    h+=`<div class="pl">${t.groups.map((_,i)=>`<button class="${V.g===i?'a':''}" onclick="V.g=${i};R()">${L[i]}</button>`).join('')}</div>`;
+    h+=`<div class="c"><h3>গ্রুপ ${L[V.g]}</h3><table><tr><th>#</th><th>দল</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>${stand(t,V.g).map((s,i)=>`<tr class="${i<2?'q':''}"><td>${i+1}</td><td><span class="av">${esc(nm(t,s.id)[0])}</span>${esc(nm(t,s.id))}</td><td>${s.p}</td><td>${s.w}</td><td>${s.d}</td><td>${s.l}</td><td>${s.gf-s.ga}</td><td><b>${s.pt}</b></td></tr>`).join('')}</table></div><p class="mu">গ্রুপ শেষ হলে সেরা ২ দল অটো নকআউটে যাবে।</p>`;
+  }else if(V.tab==='f'){
+    t.groups.forEach((_,g)=>{h+=`<h3>গ্রুপ ${L[g]}</h3><div class="g2">`+t.gm.map((m,i)=>m.g===g?card(t,'g_'+i,m,'T:'+m.a,'T:'+m.b,0):'').join('')+'</div>'});
+  }else{
+    t.ko.forEach((rd,r)=>{h+=`<div class="rt">${rname(rd.length)}<br>▾</div><div class="g2">${rd.map((m,i)=>card(t,`k_${r}_${i}`,m,m.a,m.b,1)).join('')}</div>`});
+  }
+  if(A)h+=`<button class="b o" style="margin-top:24px" onclick="del('${t.id}')">🗑 টুর্নামেন্ট মুছুন</button>`;
+  return h;
+}
+const del=id=>{if(V.dc===id){S.tours=S.tours.filter(t=>t.id!==id);V.dc=0;save();go('home')}else{V.dc=id;alert('মুছতে আবার ট্যাপ করুন')}};
+
+function players(){
+  return `<h2>👥 প্লেয়ার (${S.players.length})</h2>`+(A?`<div class="c"><input id="pn" placeholder="নাম"><input id="pg" placeholder="eFootball ID"><input id="pp" placeholder="ফোন নম্বর" type="tel"><button class="b" onclick="addP()">+ প্লেয়ার যোগ করুন</button></div>`:'')
+  +S.players.map(p=>`<div class="c pr"><span class="av">${esc(p.name[0])}</span><div style="flex:1"><b>${esc(p.name)}</b><br><small>🎮 ${esc(p.ign)} · 📱 ${esc(p.ph)}</small></div>${A?`<button class="b s o" onclick="delP('${p.id}')">✕</button>`:''}</div>`).join('');
+}
+function addP(){
+  const n=$('#pn').value.trim();if(!n)return alert('নাম দিন');
+  S.players.push({id:uid(),name:n,ign:$('#pg').value.trim()||'-',ph:$('#pp').value.trim()||'-'});save();R();
+}
+const delP=id=>{S.players=S.players.filter(p=>p.id!==id);V.sel.delete(id);save();R()};
+
+function nw(){
+  if(!A)return login();
+  return `<h2>নতুন টুর্নামেন্ট</h2><input placeholder="টুর্নামেন্টের নাম" value="${esc(V.tn)}" oninput="V.tn=this.value">
+  <select onchange="V.tt=this.value"><option value="group" ${V.tt==='group'?'selected':''}>গ্রুপ + নকআউট</option><option value="ko" ${V.tt==='ko'?'selected':''}>নকআউট</option></select>
+  <select onchange="V.ts=this.value">${[8,16,32].map(n=>`<option ${V.ts==n?'selected':''}>${n}</option>`).join('')}</select>
+  <p class="mu">প্লেয়ার বাছাই করুন (সংখ্যা = সাইজ)। প্লেয়ার না থাকলে ডেমো দিয়ে টেস্ট করুন।</p>
+  <button class="b o" onclick="demo()">⚡ ডেমো প্লেয়ার দিয়ে পূরণ</button>
+  ${S.players.map(p=>`<div class="c pr"><label><input type="checkbox" ${V.sel.has(p.id)?'checked':''} onchange="tg('${p.id}',this.checked)"><span class="av">${esc(p.name[0])}</span><span><b>${esc(p.name)}</b><br><small>🎮 ${esc(p.ign)}</small></span></label></div>`).join('')}
+  <div class="bar"><button class="b" id="ok" style="margin:0" onclick="create()">✓ যোগ করুন (${V.sel.size})</button></div>`;
+}
+function tg(id,on){on?V.sel.add(id):V.sel.delete(id);$('#ok').textContent=`✓ যোগ করুন (${V.sel.size})`}
+function demo(){
+  const n=+V.ts;while(S.players.length<n){const i=S.players.length+1;S.players.push({id:uid(),name:'প্লেয়ার '+i,ign:'PLAYER_'+i,ph:'-'})}
+  V.sel=new Set(S.players.slice(0,n).map(p=>p.id));save();R();
+}
+function create(){
+  const n=+V.ts;if(V.sel.size!==n)return alert(`ঠিক ${n} জন প্লেয়ার বাছাই করুন (এখন ${V.sel.size})`);
+  const t=mk(V.tn.trim()||'eFootball Tournament',V.tt,n,[...V.sel]);S.tours.unshift(t);save();V.sel=new Set();V.tn='';open_(t.id);
+}
+const login=()=>`<h2>🔐 অ্যাডমিন লগইন</h2><div class="c"><input id="pin" type="password" placeholder="পিন" inputmode="numeric"><button class="b" onclick="lg()">লগইন</button></div>`;
+function lg(){const v=$('#pin').value.trim().replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));if(v===PIN){A=true;nav();go('home')}else alert('ভুল পিন')}
+function nav(){
+  $('#dr').innerHTML=`<a onclick="go('home')">🏠 হোম</a><a onclick="go('players')">👥 প্লেয়ার</a>${A?`<a onclick="go('new')">➕ নতুন টুর্নামেন্ট</a><a onclick="A=false;nav();go('home')">🚪 লগআউট</a>`:`<a onclick="go('login')">🔐 অ্যাডমিন</a>`}`;
+}
+const go=p=>{V.p=p;$('#dr').classList.remove('o');R();scrollTo(0,0)};
+const open_=id=>{V.id=id;V.tab=null;V.g=0;go('tour')};
+function R(){$('#app').innerHTML=({home,players,new:nw,tour,login})[V.p]()}
+window.alert=m=>{let e=document.getElementById('ts');if(!e){e=document.createElement('div');e.id='ts';e.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#a6ff2e;color:#06120a;padding:12px 18px;border-radius:12px;font-weight:700;z-index:99;max-width:90%;text-align:center';document.body.appendChild(e)}e.textContent=m;e.style.display='block';clearTimeout(e.t);e.t=setTimeout(()=>e.style.display='none',2500)};
+nav();R();
+</script></body></html>
